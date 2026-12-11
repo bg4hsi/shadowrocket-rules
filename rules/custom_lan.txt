@@ -1,0 +1,29 @@
+# Custom Local / Private / Intranet domains (DIRECT)
+# Prefix '+.' means DOMAIN-SUFFIX; bare hostname means exact DOMAIN.
++.local
++.localhost
++.localdomain
++.lan
++.home
++.home.arpa
++.internal
++.intranet
++.corp
++.private
++.arpa
++.ip6.arpa
++.in-addr.arpa
++.router
++.routerlogin.net
++.routerlogin.com
++.tplinklogin.net
++.tplinkwifi.net
++.miwifi.com
++.melogin.cn
++.falogin.cn
++.tendawifi.com
++.asusrouter.com
++.hiwifi.com
++.phicomm.me
++.tailscale.internal
+localhost

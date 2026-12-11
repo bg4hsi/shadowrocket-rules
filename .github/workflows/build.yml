@@ -1,0 +1,54 @@
+name: Daily Build Shadowrocket Config
+
+on:
+  schedule:
+    # Run daily at 20:00 UTC (04:00 UTC+8), after upstream rulesets refresh
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "rules/**"
+      - "scripts/**"
+      - ".github/workflows/build.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-shadowrocket-config
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build standalone Shadowrocket configuration
+        run: python3 scripts/build.py
+
+      - name: Run routing simulation & strictness verification
+        run: python3 scripts/verify.py
+
+      - name: Commit and push if rules changed
+        run: |
+          if git diff --quiet sr_strict_cn.conf build_meta.json; then
+            echo "No rule changes detected; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          TOTAL=$(python3 -c 'import json; print(json.load(open("build_meta.json"))["counts"]["total_rules"])')
+          HASH=$(python3 -c 'import json; print(json.load(open("build_meta.json"))["body_sha256"])')
+          DATE=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          git add sr_strict_cn.conf build_meta.json
+          git commit -m "chore: update sr_strict_cn.conf (${DATE}, ${TOTAL} rules, ${HASH})"
+          git push
