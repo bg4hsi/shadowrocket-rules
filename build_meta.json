@@ -1,6 +1,6 @@
 {
-  "build_time": "2026-12-17 09:19:47 +0800",
-  "body_sha256": "48c2728b74bb1acc",
+  "build_time": "2026-12-18 07:25:14 +0800",
+  "body_sha256": "6b898478421835c2",
   "counts": {
     "lan_domains": 41,
     "lan_ips_no_resolve": 20,
@@ -9,10 +9,10 @@
     "foreign_ips_no_resolve": 12,
     "china_domains": 5759,
     "lan_ips_fallback": 9,
-    "china_ipv4_cidrs": 4134,
-    "china_ipv6_cidrs": 1293,
+    "china_ipv4_cidrs": 4131,
+    "china_ipv6_cidrs": 1292,
     "geoip_and_final": 2,
-    "total_rules": 19938
+    "total_rules": 19934
   },
-  "size_bytes": 670973
+  "size_bytes": 670855
 }
